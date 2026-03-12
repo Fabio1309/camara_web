@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>App de Programación con Fondo Virtual</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <video id="video-original" autoplay muted style="display: none;"></video>
+    
+    <canvas id="vista-previa"></canvas>
+
+    <div id="interfaz-ui">
+        <div id="contenedor-boton">
+            <img
+                id="btn-grabar"
+                src="assets/icono.png"
+                alt="Iniciar grabacion"
+                role="button"
+                tabindex="0"
+                aria-label="Iniciar grabacion"
+            >
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

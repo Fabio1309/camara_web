@@ -1,0 +1,78 @@
+:root {
+    --posicion-boton-top: 92%;
+    --posicion-boton-left: 25.5%;
+    --desplazamiento-x: -50%;
+    --desplazamiento-y: -50%;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    overflow: hidden; /* Evita que aparezcan barras de desplazamiento */
+    background-color: #000;
+}
+
+/* Fondo de inicio con proporción exacta 2160x3840 (9:16) */
+body::before {
+    content: "";
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: min(100vw, calc(100vh * 0.5625));
+    height: min(100vh, calc(100vw * 1.7777778));
+    transform: translate(-50%, -50%);
+    background: url('fondo.jpg') center center / 100% 100% no-repeat;
+    z-index: 0;
+}
+
+/* El lienzo ahora es nuestra vista previa de pantalla completa */
+#vista-previa {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 1;
+    display: none; /* Se muestra al iniciar */
+    transform: scaleX(-1); /* Efecto espejo */
+}
+/* NUEVO: La interfaz flota por encima del video */
+#interfaz-ui {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#contenedor-boton {
+    position: absolute;
+    top: var(--posicion-boton-top);
+    left: var(--posicion-boton-left);
+    transform: translate(var(--desplazamiento-x), var(--desplazamiento-y));
+    pointer-events: auto;
+}
+
+#btn-grabar {
+    width: 700px;
+    height: auto;
+    display: block;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+#btn-grabar:hover {
+    transform: scale(1.04);
+}
+
+#btn-grabar.grabando {
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+#btn-grabar.bloqueado {
+    opacity: 0.6;
+    pointer-events: none;
+}
